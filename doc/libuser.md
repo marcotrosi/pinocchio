@@ -38,6 +38,10 @@ and build your program with ...
 
 Or simply add `pinocchio.c` and `pinocchio.h` to your project.
 
+The version is in `pinocchio.h`: `PINOCCHIO_VERSION` is a text like `"0.1.0"`, and `PINOCCHIO_VERSION_MAJOR`,
+`PINOCCHIO_VERSION_MINOR` and `PINOCCHIO_VERSION_PATCH` are numbers. Before 1.0.0 every new minor version can break your
+program, see `CHANGELOG.md`.
+
 # Memory Rules
 The column *Memory* in the overview tells you what a function does with memory.
 

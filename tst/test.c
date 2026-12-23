@@ -247,6 +247,10 @@ int main(void)
    test_string ( BG_RGB(1,2,3) , "\e[48;2;1;2;3m" , __FILE__ , __LINE__ );
    // >>>
 
+   // version <<<
+   test_new    ( strfmt("%d.%d.%d", PINOCCHIO_VERSION_MAJOR, PINOCCHIO_VERSION_MINOR, PINOCCHIO_VERSION_PATCH), PINOCCHIO_VERSION, __FILE__ , __LINE__ ); // text and numbers must match
+   // >>>
+
    if(FailCnt > 0)
    {
       fprintf(stderr, "%d test(s) failed\n", FailCnt);

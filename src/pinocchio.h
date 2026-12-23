@@ -11,6 +11,14 @@
 #include <stdint.h>
 #include <malloc/malloc.h>
 
+// version <<<
+// before 1.0.0 every new minor version can break programs
+#define PINOCCHIO_VERSION_MAJOR 0
+#define PINOCCHIO_VERSION_MINOR 1
+#define PINOCCHIO_VERSION_PATCH 0
+#define PINOCCHIO_VERSION       "0.1.0"
+// >>>
+
 typedef char* string;
 
 string str(const string s);
