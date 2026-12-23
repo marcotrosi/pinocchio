@@ -1,5 +1,7 @@
 #include "test_helper.h"
 
+void test_prefix(void); // in test_prefix.c
+
 int main(void)
 {
 
@@ -61,7 +63,7 @@ int main(void)
    test_new    ( strfmt("foo %d bar", 42)                  , "foo 42 bar"            , __FILE__ , __LINE__ ); // normal
    test_new    ( strfmt("foobar")                          , "foobar"                , __FILE__ , __LINE__ ); // no values
    test_new    ( strfmt(NULL)                              , NULL                    , __FILE__ , __LINE__ ); // null
-   { string A = rep("x", 3000); string B = strfmt("%s", A); test_uint(len(B), BUFFERSIZE-1, __FILE__ , __LINE__); freestr(A, B); } // cut to buffer size
+   { string A = rep("x", 3000); string B = strfmt("%s", A); test_uint(len(B), P_BUFFERSIZE-1, __FILE__ , __LINE__); freestr(A, B); } // cut to buffer size
    // >>>
 
    // freestr <<<
@@ -240,12 +242,20 @@ int main(void)
    // >>>
 
    // escape sequences <<<
-   test_string ( RED "x" OFF , "\e[31mx\e[0m" , __FILE__ , __LINE__ );
-   test_string ( CLR(13) , "\e[38;5;13m" , __FILE__ , __LINE__ );
+   test_string ( FG_RED "x" TXT_OFF , "\e[31mx\e[0m" , __FILE__ , __LINE__ );
+   test_string ( FG_CLR(13) , "\e[38;5;13m" , __FILE__ , __LINE__ );
    test_string ( BG_CLR(58) , "\e[48;5;58m" , __FILE__ , __LINE__ );
-   test_string ( RGB(1,2,3) , "\e[38;2;1;2;3m" , __FILE__ , __LINE__ );
+   test_string ( FG_RGB(1,2,3) , "\e[38;2;1;2;3m" , __FILE__ , __LINE__ );
    test_string ( BG_RGB(1,2,3) , "\e[48;2;1;2;3m" , __FILE__ , __LINE__ );
    // >>>
+
+   // nested calls <<<
+   { string A = NULL; string B = NULL; test_new(join(A = join("a", "b"), B = glue("-", "c", "d")), "abc-d", __FILE__ , __LINE__); freestr(A, B); } // same macro in itself
+   { string A = NULL; string B = NULL; test_new(rep(A = rep("x", 2), 2, B = rep("-", 3)), "xx---xx", __FILE__ , __LINE__); freestr(A, B); } // also as optional parameter
+   { size_t len = len("foobar"); test_uint(len, 6, __FILE__ , __LINE__); } // variable with the name of a function
+   // >>>
+
+   test_prefix();
 
    // version <<<
    test_new    ( strfmt("%d.%d.%d", PINOCCHIO_VERSION_MAJOR, PINOCCHIO_VERSION_MINOR, PINOCCHIO_VERSION_PATCH), PINOCCHIO_VERSION, __FILE__ , __LINE__ ); // text and numbers must match

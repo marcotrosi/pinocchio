@@ -1,6 +1,7 @@
+#undef PINOCCHIO_NO_SHORT_NAMES // the short names are used in this file
 #include "pinocchio.h"
 
-string str(const string s) // <<<
+string p_str(const string s) // <<<
 {
    if(s == NULL)
    {
@@ -21,14 +22,14 @@ string str(const string s) // <<<
    return Address;
 } // >>>
 
-string strfmt(const string s, ...) // <<<
+string p_strfmt(const string s, ...) // <<<
 {
    if(s == NULL)
    {
       return NULL;
    }
 
-   string Buffer = (string)malloc(BUFFERSIZE*sizeof(char));
+   string Buffer = (string)malloc(P_BUFFERSIZE*sizeof(char));
 
    if(Buffer == NULL)
    {
@@ -37,7 +38,7 @@ string strfmt(const string s, ...) // <<<
 
    va_list args;
    va_start(args, s);
-   vsnprintf(Buffer, BUFFERSIZE, s, args);
+   vsnprintf(Buffer, P_BUFFERSIZE, s, args);
    va_end(args);
 
    size_t StrLen = strlen(Buffer)+1u; // +1 for null terminator
@@ -57,7 +58,7 @@ string strfmt(const string s, ...) // <<<
    return Address;
 } // >>>
 
-string lower(string s) // <<<
+string p_lower(string s) // <<<
 {
    if(s == NULL)
    {
@@ -72,7 +73,7 @@ string lower(string s) // <<<
    return s;
 } // >>>
 
-string upper(string s) // <<<
+string p_upper(string s) // <<<
 {
    if(s == NULL)
    {
@@ -87,7 +88,7 @@ string upper(string s) // <<<
    return s;
 } // >>>
 
-string rev(string s) // <<<
+string p_rev(string s) // <<<
 {
    if(s == NULL)
    {
@@ -106,7 +107,7 @@ string rev(string s) // <<<
    return s;
 } // >>>
 
-size_t len(string s) // <<<
+size_t p_len(string s) // <<<
 {
    if(s == NULL)
    {
@@ -115,49 +116,49 @@ size_t len(string s) // <<<
    return strlen(s);
 } // >>>
 
-string i2s(signed long long int x) // <<<
+string p_i2s(signed long long int x) // <<<
 {
-   string Buffer = (string)malloc(BUFFERSIZE*sizeof(char));
+   string Buffer = (string)malloc(P_BUFFERSIZE*sizeof(char));
 
    if(Buffer == NULL)
    {
       return NULL;
    }
 
-   snprintf(Buffer, BUFFERSIZE, "%lld", x);
+   snprintf(Buffer, P_BUFFERSIZE, "%lld", x);
 
    return Buffer;
 } // >>>
 
-string u2s(unsigned long long int x) // <<<
+string p_u2s(unsigned long long int x) // <<<
 {
-   string Buffer = (string)malloc(BUFFERSIZE*sizeof(char));
+   string Buffer = (string)malloc(P_BUFFERSIZE*sizeof(char));
 
    if(Buffer == NULL)
    {
       return NULL;
    }
 
-   snprintf(Buffer, BUFFERSIZE, "%llu", x);
+   snprintf(Buffer, P_BUFFERSIZE, "%llu", x);
 
    return Buffer;
 } // >>>
 
-string f2s(long double x) // <<<
+string p_f2s(long double x) // <<<
 {
-   string Buffer = (string)malloc(BUFFERSIZE*sizeof(char));
+   string Buffer = (string)malloc(P_BUFFERSIZE*sizeof(char));
 
    if(Buffer == NULL)
    {
       return NULL;
    }
 
-   snprintf(Buffer, BUFFERSIZE, "%LF", x);
+   snprintf(Buffer, P_BUFFERSIZE, "%LF", x);
 
    return Buffer;
 } // >>>
 
-string c2s(char x) // <<<
+string p_c2s(char x) // <<<
 {
    string Buffer = (string)malloc(2*sizeof(char));
 
@@ -171,7 +172,7 @@ string c2s(char x) // <<<
    return Buffer;
 } // >>>
 
-string b2s(bool x) // <<<
+string p_b2s(bool x) // <<<
 {
    string Buffer = (string)malloc(6*sizeof(char));
 
@@ -185,7 +186,7 @@ string b2s(bool x) // <<<
    return Buffer;
 } // >>>
 
-string x2s(long long int x) // <<<
+string p_x2s(long long int x) // <<<
 {
    string Buffer = (string)malloc(20*sizeof(char));
 
@@ -201,7 +202,7 @@ string x2s(long long int x) // <<<
 
 
 // internal functions used by macros
-void int_freestr(int n, ...) // <<<
+void p_impl_freestr(int n, ...) // <<<
 {
    va_list args;
 
@@ -220,7 +221,7 @@ void int_freestr(int n, ...) // <<<
    va_end(args);
 } // >>>
 
-void int_print(int n, ...) // <<<
+void p_impl_print(int n, ...) // <<<
 {
    va_list args;
 
@@ -250,7 +251,7 @@ void int_print(int n, ...) // <<<
    printf("\n");
 } // >>>
 
-void int_iprint(int n, ...) // <<<
+void p_impl_iprint(int n, ...) // <<<
 {
    va_list args;
 
@@ -273,7 +274,7 @@ void int_iprint(int n, ...) // <<<
    printf("\n");
 } // >>>
 
-string int_join(int n, ...) // <<<
+string p_impl_join(int n, ...) // <<<
 {
    va_list args;
 
@@ -324,7 +325,7 @@ string int_join(int n, ...) // <<<
    return Address;
 } // >>>
 
-string int_glue(char *g, int n, ...) // <<<
+string p_impl_glue(char *g, int n, ...) // <<<
 {
    va_list args;
 
@@ -395,7 +396,7 @@ string int_glue(char *g, int n, ...) // <<<
    return Address;
 } // >>>
 
-string int_rep(string s, unsigned int n, string g) // <<<
+string p_impl_rep(string s, unsigned int n, string g) // <<<
 {
    size_t StrLen = 0u;
    size_t GlueLen = 0;
@@ -456,7 +457,7 @@ string int_rep(string s, unsigned int n, string g) // <<<
    return Address;
 } // >>>
 
-string int_append(string *s, int n, ...) // <<<
+string p_impl_append(string *s, int n, ...) // <<<
 {
    va_list args;
 
@@ -516,7 +517,7 @@ string int_append(string *s, int n, ...) // <<<
    return Address;
 } // >>>
 
-string int_prepend(string *s, int n, ...) // <<<
+string p_impl_prepend(string *s, int n, ...) // <<<
 {
    va_list args;
 
@@ -580,7 +581,7 @@ string int_prepend(string *s, int n, ...) // <<<
    return Address;
 } // >>>
 
-string int_sub(string s, int i, int j) // <<<
+string p_impl_sub(string s, int i, int j) // <<<
 {
    if(s == NULL)
    {
@@ -663,7 +664,7 @@ string int_sub(string s, int i, int j) // <<<
    return Address;
 } // >>>
 
-string int_center(string s, unsigned int width, char c) // <<<
+string p_impl_center(string s, unsigned int width, char c) // <<<
 {
    if(s == NULL)
    {
@@ -706,7 +707,7 @@ string int_center(string s, unsigned int width, char c) // <<<
    return Address;
 } // >>>
 
-string int_left(string s, unsigned int width, char c) // <<<
+string p_impl_left(string s, unsigned int width, char c) // <<<
 {
    if(s == NULL)
    {
@@ -741,7 +742,7 @@ string int_left(string s, unsigned int width, char c) // <<<
    return Address;
 } // >>>
 
-string int_right(string s, unsigned int width, char c) // <<<
+string p_impl_right(string s, unsigned int width, char c) // <<<
 {
    if(s == NULL)
    {
@@ -778,7 +779,7 @@ string int_right(string s, unsigned int width, char c) // <<<
    return Address;
 } // >>>
 
-string int_a2s(void *x) // <<<
+string p_impl_a2s(void *x) // <<<
 {
    string Buffer = (string)malloc(20*sizeof(char));
 
@@ -792,7 +793,7 @@ string int_a2s(void *x) // <<<
    return Buffer;
 } // >>>
 
-string int_strip(string s, char side, string charlist) // <<<
+string p_impl_strip(string s, char side, string charlist) // <<<
 {
    if(s == NULL)
    {
@@ -854,7 +855,7 @@ string int_strip(string s, char side, string charlist) // <<<
 
 } // >>>
 
-size_t int_cindex(string s, char c, int n, size_t start) // <<<
+size_t p_impl_cindex(string s, char c, int n, size_t start) // <<<
 {
    size_t Cnt = 0; // match counter
 
@@ -907,7 +908,7 @@ size_t int_cindex(string s, char c, int n, size_t start) // <<<
    return NO_RESULT;
 } // >>>
 
-size_t int_ccount(string s, char c, size_t start, size_t end) // <<<
+size_t p_impl_ccount(string s, char c, size_t start, size_t end) // <<<
 {
    size_t Cnt=0u;
 
@@ -934,7 +935,7 @@ size_t int_ccount(string s, char c, size_t start, size_t end) // <<<
    return Cnt;
 } // >>>
 
-string int_creplace(string s, char c, char r, size_t n, size_t start, size_t end) // <<<
+string p_impl_creplace(string s, char c, char r, size_t n, size_t start, size_t end) // <<<
 {
    size_t Cnt=0u;
 
@@ -967,7 +968,7 @@ string int_creplace(string s, char c, char r, size_t n, size_t start, size_t end
    return s;
 } // >>>
 
-size_t int_scount(string s, string ss/*, size_t start, size_t end*/) // <<<
+size_t p_impl_scount(string s, string ss/*, size_t start, size_t end*/) // <<<
 {
    size_t Cnt=0u;
    string Next  = NULL;

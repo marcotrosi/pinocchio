@@ -550,7 +550,7 @@ int main(int argc, char **argv)
    /* printf("%LF\n" , s2ld(O) ); */
    /* printf("%c\n"  , P[0]    ); */
    /* iprint(5,0,-2,1323,282474); */
-   /* iprint(int_scount(C, "oc")); */
+   /* iprint(scount(C, "oc")); */
    /* iprint(scount(C, "k")); */
    /* iprint(ccount(C, 'k')); */
    /* if(hasString(C, "kk")) */
@@ -565,73 +565,73 @@ int main(int argc, char **argv)
    // escape colors <<<
    if((demo == _ALL_) || (demo == _ESCCOLOR_))
    {
-      printf(BOLD"Foo"NOBOLD"Bar"OFF"\n");
-      printf(DIM"Foo"NODIM"Bar"OFF"\n");
-      printf(ITALIC"Foo"NOITALIC"Bar"OFF"\n");
-      printf(UNDERLINE"Foo"NOUNDERLINE"Bar"OFF"\n");
-      printf(BLINK"Foo"NOBLINK"Bar"OFF"\n");
-      printf(REVERSE"Foo"NOREVERSE"Bar"OFF"\n");
-      printf(INVISIBLE"Foo"NOINVISIBLE"Bar"OFF"\n");
+      printf(TXT_BOLD"Foo"TXT_NOBOLD"Bar"TXT_OFF"\n");
+      printf(TXT_DIM"Foo"TXT_NODIM"Bar"TXT_OFF"\n");
+      printf(TXT_ITALIC"Foo"TXT_NOITALIC"Bar"TXT_OFF"\n");
+      printf(TXT_UNDERLINE"Foo"TXT_NOUNDERLINE"Bar"TXT_OFF"\n");
+      printf(TXT_BLINK"Foo"TXT_NOBLINK"Bar"TXT_OFF"\n");
+      printf(TXT_REVERSE"Foo"TXT_NOREVERSE"Bar"TXT_OFF"\n");
+      printf(TXT_INVISIBLE"Foo"TXT_NOINVISIBLE"Bar"TXT_OFF"\n");
 
-      printf(BLACK"FooBar"OFF"\n");
-      printf(BRTBLACK"FooBar"OFF"\n");
-      printf(RED"FooBar"OFF"\n");
-      printf(BRTRED"FooBar"OFF"\n");
-      printf(GREEN"FooBar"OFF"\n");
-      printf(BRTGREEN"FooBar"OFF"\n");
-      printf(YELLOW"FooBar"OFF"\n");
-      printf(BRTYELLOW"FooBar"OFF"\n");
-      printf(BLUE"FooBar"OFF"\n");
-      printf(BRTBLUE"FooBar"OFF"\n");
-      printf(MAGENTA"FooBar"OFF"\n");
-      printf(BRTMAGENTA"FooBar"OFF"\n");
-      printf(CYAN"FooBar"OFF"\n");
-      printf(BRTCYAN"FooBar"OFF"\n");
-      printf(WHITE"FooBar"OFF"\n");
-      printf(BRTWHITE"FooBar"OFF"\n");
+      printf(FG_BLACK"FooBar"TXT_OFF"\n");
+      printf(FG_BRTBLACK"FooBar"TXT_OFF"\n");
+      printf(FG_RED"FooBar"TXT_OFF"\n");
+      printf(FG_BRTRED"FooBar"TXT_OFF"\n");
+      printf(FG_GREEN"FooBar"TXT_OFF"\n");
+      printf(FG_BRTGREEN"FooBar"TXT_OFF"\n");
+      printf(FG_YELLOW"FooBar"TXT_OFF"\n");
+      printf(FG_BRTYELLOW"FooBar"TXT_OFF"\n");
+      printf(FG_BLUE"FooBar"TXT_OFF"\n");
+      printf(FG_BRTBLUE"FooBar"TXT_OFF"\n");
+      printf(FG_MAGENTA"FooBar"TXT_OFF"\n");
+      printf(FG_BRTMAGENTA"FooBar"TXT_OFF"\n");
+      printf(FG_CYAN"FooBar"TXT_OFF"\n");
+      printf(FG_BRTCYAN"FooBar"TXT_OFF"\n");
+      printf(FG_WHITE"FooBar"TXT_OFF"\n");
+      printf(FG_BRTWHITE"FooBar"TXT_OFF"\n");
 
-      printf(GREY10"FooBar"OFF"\n");
-      printf(GREY11"FooBar"OFF"\n");
-      printf(GREY12"FooBar"OFF"\n");
-      printf(GREY13"FooBar"OFF"\n");
-      printf(GREY14"FooBar"OFF"\n");
-      printf(GREY15"FooBar"OFF"\n");
-      printf(GREY16"FooBar"OFF"\n");
-      printf(GREY17"FooBar"OFF"\n");
-      printf(GREY18"FooBar"OFF"\n");
+      printf(FG_GREY10"FooBar"TXT_OFF"\n");
+      printf(FG_GREY11"FooBar"TXT_OFF"\n");
+      printf(FG_GREY12"FooBar"TXT_OFF"\n");
+      printf(FG_GREY13"FooBar"TXT_OFF"\n");
+      printf(FG_GREY14"FooBar"TXT_OFF"\n");
+      printf(FG_GREY15"FooBar"TXT_OFF"\n");
+      printf(FG_GREY16"FooBar"TXT_OFF"\n");
+      printf(FG_GREY17"FooBar"TXT_OFF"\n");
+      printf(FG_GREY18"FooBar"TXT_OFF"\n");
 
-      printf(BG_BLACK"FooBar"OFF"\n");
-      printf(BG_BRTBLACK"FooBar"OFF"\n");
-      printf(BG_RED"FooBar"OFF"\n");
-      printf(BG_BRTRED"FooBar"OFF"\n");
-      printf(BG_GREEN"FooBar"OFF"\n");
-      printf(BG_BRTGREEN"FooBar"OFF"\n");
-      printf(BG_YELLOW"FooBar"OFF"\n");
-      printf(BG_BRTYELLOW"FooBar"OFF"\n");
-      printf(BG_BLUE"FooBar"OFF"\n");
-      printf(BG_BRTBLUE"FooBar"OFF"\n");
-      printf(BG_MAGENTA"FooBar"OFF"\n");
-      printf(BG_BRTMAGENTA"FooBar"OFF"\n");
-      printf(BG_CYAN"FooBar"OFF"\n");
-      printf(BG_BRTCYAN"FooBar"OFF"\n");
-      printf(BG_WHITE"FooBar"OFF"\n");
-      printf(BG_BRTWHITE"FooBar"OFF"\n");
+      printf(BG_BLACK"FooBar"TXT_OFF"\n");
+      printf(BG_BRTBLACK"FooBar"TXT_OFF"\n");
+      printf(BG_RED"FooBar"TXT_OFF"\n");
+      printf(BG_BRTRED"FooBar"TXT_OFF"\n");
+      printf(BG_GREEN"FooBar"TXT_OFF"\n");
+      printf(BG_BRTGREEN"FooBar"TXT_OFF"\n");
+      printf(BG_YELLOW"FooBar"TXT_OFF"\n");
+      printf(BG_BRTYELLOW"FooBar"TXT_OFF"\n");
+      printf(BG_BLUE"FooBar"TXT_OFF"\n");
+      printf(BG_BRTBLUE"FooBar"TXT_OFF"\n");
+      printf(BG_MAGENTA"FooBar"TXT_OFF"\n");
+      printf(BG_BRTMAGENTA"FooBar"TXT_OFF"\n");
+      printf(BG_CYAN"FooBar"TXT_OFF"\n");
+      printf(BG_BRTCYAN"FooBar"TXT_OFF"\n");
+      printf(BG_WHITE"FooBar"TXT_OFF"\n");
+      printf(BG_BRTWHITE"FooBar"TXT_OFF"\n");
 
-      printf(BG_GREY10"FooBar"OFF"\n");
-      printf(BG_GREY11"FooBar"OFF"\n");
-      printf(BG_GREY12"FooBar"OFF"\n");
-      printf(BG_GREY13"FooBar"OFF"\n");
-      printf(BG_GREY14"FooBar"OFF"\n");
-      printf(BG_GREY15"FooBar"OFF"\n");
-      printf(BG_GREY16"FooBar"OFF"\n");
-      printf(BG_GREY17"FooBar"OFF"\n");
-      printf(BG_GREY18"FooBar"OFF"\n");
+      printf(BG_GREY10"FooBar"TXT_OFF"\n");
+      printf(BG_GREY11"FooBar"TXT_OFF"\n");
+      printf(BG_GREY12"FooBar"TXT_OFF"\n");
+      printf(BG_GREY13"FooBar"TXT_OFF"\n");
+      printf(BG_GREY14"FooBar"TXT_OFF"\n");
+      printf(BG_GREY15"FooBar"TXT_OFF"\n");
+      printf(BG_GREY16"FooBar"TXT_OFF"\n");
+      printf(BG_GREY17"FooBar"TXT_OFF"\n");
+      printf(BG_GREY18"FooBar"TXT_OFF"\n");
 
-      printf(CLR(58)"FooBar"OFF"\n");
-      printf(RGB(55,134,129)"FooBar"OFF"\n");
+      printf(FG_CLR(58)"FooBar"TXT_OFF"\n");
+      printf(FG_RGB(55,134,129)"FooBar"TXT_OFF"\n");
 
-      printf(BG_CLR(58)"FooBar"OFF"\n");
-      printf(BG_RGB(55,134,129)"FooBar"OFF"\n");
+      printf(BG_CLR(58)"FooBar"TXT_OFF"\n");
+      printf(BG_RGB(55,134,129)"FooBar"TXT_OFF"\n");
    }
    // >>>
 

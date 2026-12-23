@@ -1,5 +1,6 @@
 # Content
 * [Getting Started](#getting-started)
+* [Name Conflicts](#name-conflicts)
 * [Memory Rules](#memory-rules)
 * [Overview](#overview)
 * [Reference](#reference)
@@ -41,6 +42,20 @@ Or simply add `pinocchio.c` and `pinocchio.h` to your project.
 The version is in `pinocchio.h`: `PINOCCHIO_VERSION` is a text like `"0.1.0"`, and `PINOCCHIO_VERSION_MAJOR`,
 `PINOCCHIO_VERSION_MINOR` and `PINOCCHIO_VERSION_PATCH` are numbers. Before 1.0.0 every new minor version can break your
 program, see `CHANGELOG.md`.
+
+# Name Conflicts
+Every function has a second name with the prefix `p_`, for example `p_join` for `join`. Normally you don't need it. But
+if the short names conflict with your own code or with another library, then turn them off before you include the header ...
+
+    #define PINOCCHIO_NO_SHORT_NAMES
+    #include <pinocchio.h>
+
+Then only the names with prefix exist: `p_join`, `p_len`, `p_string`, ... and `P_NO_RESULT` for `NO_RESULT`. This is
+decided for each source file separately, so other files can still use the short names.
+
+The short names only work with parentheses. That's why a variable can have the same name as a function ...
+
+    size_t len = len("foobar");
 
 # Memory Rules
 The column *Memory* in the overview tells you what a function does with memory.
@@ -101,9 +116,9 @@ parameters. Optional parameters are written in square brackets in the reference.
 | [scount](#scount)                                              | function wrapping macro   | -       | count number of given substring in string                |
 | [hasChar](#haschar)                                            | comparison wrapping macro | -       | checks if string contains a given character              |
 | [hasString](#hasstring)                                        | comparison wrapping macro | -       | checks if string contains a given string                 |
-| [CLR](#function-like-macros-for-font-and-background-colors)    | string literal macro      | -       | font color from 256 color palette                        |
+| [FG_CLR](#function-like-macros-for-font-and-background-colors) | string literal macro      | -       | font color from 256 color palette                        |
 | [BG_CLR](#function-like-macros-for-font-and-background-colors) | string literal macro      | -       | background color from 256 color palette                  |
-| [RGB](#function-like-macros-for-font-and-background-colors)    | string literal macro      | -       | font color from RGB values                               |
+| [FG_RGB](#function-like-macros-for-font-and-background-colors) | string literal macro      | -       | font color from RGB values                               |
 | [BG_RGB](#function-like-macros-for-font-and-background-colors) | string literal macro      | -       | background color from RGB values                         |
 
 # Reference
@@ -114,118 +129,118 @@ parameters. Optional parameters are written in square brackets in the reference.
 
 #### Text Attributes
 
-    #define OFF         "\e[0m"
-    #define BOLD        "\e[1m"
-    #define NOBOLD      "\e[21m"
-    #define DIM         "\e[2m"
-    #define NODIM       "\e[22m"
-    #define ITALIC      "\e[3m"
-    #define NOITALIC    "\e[23m"
-    #define UNDERLINE   "\e[4m"
-    #define NOUNDERLINE "\e[24m"
-    #define BLINK       "\e[5m"
-    #define NOBLINK     "\e[25m"
-    #define REVERSE     "\e[7m"
-    #define NOREVERSE   "\e[27m"
-    #define INVISIBLE   "\e[8m"
-    #define NOINVISIBLE "\e[28m"
+    #define TXT_OFF          "\e[0m"
+    #define TXT_BOLD         "\e[1m"
+    #define TXT_NOBOLD       "\e[21m"
+    #define TXT_DIM          "\e[2m"
+    #define TXT_NODIM        "\e[22m"
+    #define TXT_ITALIC       "\e[3m"
+    #define TXT_NOITALIC     "\e[23m"
+    #define TXT_UNDERLINE    "\e[4m"
+    #define TXT_NOUNDERLINE  "\e[24m"
+    #define TXT_BLINK        "\e[5m"
+    #define TXT_NOBLINK      "\e[25m"
+    #define TXT_REVERSE      "\e[7m"
+    #define TXT_NOREVERSE    "\e[27m"
+    #define TXT_INVISIBLE    "\e[8m"
+    #define TXT_NOINVISIBLE  "\e[28m"
 
 #### Predefined Font Colors
 
-    #define BLACK      "\e[30m"
-    #define RED        "\e[31m"
-    #define GREEN      "\e[32m"
-    #define YELLOW     "\e[33m"
-    #define BLUE       "\e[34m"
-    #define MAGENTA    "\e[35m"
-    #define CYAN       "\e[36m"
-    #define WHITE      "\e[37m"
-    #define BRTBLACK   "\e[90m"
-    #define BRTRED     "\e[91m"
-    #define BRTGREEN   "\e[92m"
-    #define BRTYELLOW  "\e[93m"
-    #define BRTBLUE    "\e[94m"
-    #define BRTMAGENTA "\e[95m"
-    #define BRTCYAN    "\e[96m"
-    #define BRTWHITE   "\e[97m"
-    #define GREY1      "\e[38;5;232m"
-    #define GREY2      "\e[38;5;233m"
-    #define GREY3      "\e[38;5;234m"
-    #define GREY4      "\e[38;5;235m"
-    #define GREY5      "\e[38;5;236m"
-    #define GREY6      "\e[38;5;237m"
-    #define GREY7      "\e[38;5;238m"
-    #define GREY8      "\e[38;5;239m"
-    #define GREY9      "\e[38;5;240m"
-    #define GREY10     "\e[38;5;241m"
-    #define GREY11     "\e[38;5;242m"
-    #define GREY12     "\e[38;5;243m"
-    #define GREY13     "\e[38;5;244m"
-    #define GREY14     "\e[38;5;245m"
-    #define GREY15     "\e[38;5;246m"
-    #define GREY16     "\e[38;5;247m"
-    #define GREY17     "\e[38;5;248m"
-    #define GREY18     "\e[38;5;249m"
-    #define GREY19     "\e[38;5;250m"
-    #define GREY20     "\e[38;5;251m"
-    #define GREY21     "\e[38;5;252m"
-    #define GREY22     "\e[38;5;253m"
-    #define GREY23     "\e[38;5;254m"
-    #define GREY24     "\e[38;5;255m"
+    #define FG_BLACK         "\e[30m"
+    #define FG_RED           "\e[31m"
+    #define FG_GREEN         "\e[32m"
+    #define FG_YELLOW        "\e[33m"
+    #define FG_BLUE          "\e[34m"
+    #define FG_MAGENTA       "\e[35m"
+    #define FG_CYAN          "\e[36m"
+    #define FG_WHITE         "\e[37m"
+    #define FG_BRTBLACK      "\e[90m"
+    #define FG_BRTRED        "\e[91m"
+    #define FG_BRTGREEN      "\e[92m"
+    #define FG_BRTYELLOW     "\e[93m"
+    #define FG_BRTBLUE       "\e[94m"
+    #define FG_BRTMAGENTA    "\e[95m"
+    #define FG_BRTCYAN       "\e[96m"
+    #define FG_BRTWHITE      "\e[97m"
+    #define FG_GREY1         "\e[38;5;232m"
+    #define FG_GREY2         "\e[38;5;233m"
+    #define FG_GREY3         "\e[38;5;234m"
+    #define FG_GREY4         "\e[38;5;235m"
+    #define FG_GREY5         "\e[38;5;236m"
+    #define FG_GREY6         "\e[38;5;237m"
+    #define FG_GREY7         "\e[38;5;238m"
+    #define FG_GREY8         "\e[38;5;239m"
+    #define FG_GREY9         "\e[38;5;240m"
+    #define FG_GREY10        "\e[38;5;241m"
+    #define FG_GREY11        "\e[38;5;242m"
+    #define FG_GREY12        "\e[38;5;243m"
+    #define FG_GREY13        "\e[38;5;244m"
+    #define FG_GREY14        "\e[38;5;245m"
+    #define FG_GREY15        "\e[38;5;246m"
+    #define FG_GREY16        "\e[38;5;247m"
+    #define FG_GREY17        "\e[38;5;248m"
+    #define FG_GREY18        "\e[38;5;249m"
+    #define FG_GREY19        "\e[38;5;250m"
+    #define FG_GREY20        "\e[38;5;251m"
+    #define FG_GREY21        "\e[38;5;252m"
+    #define FG_GREY22        "\e[38;5;253m"
+    #define FG_GREY23        "\e[38;5;254m"
+    #define FG_GREY24        "\e[38;5;255m"
 
 #### Predefined Background Colors
 
-    #define BG_BLACK      "\e[40m"
-    #define BG_RED        "\e[41m"
-    #define BG_GREEN      "\e[42m"
-    #define BG_YELLOW     "\e[43m"
-    #define BG_BLUE       "\e[44m"
-    #define BG_MAGENTA    "\e[45m"
-    #define BG_CYAN       "\e[46m"
-    #define BG_WHITE      "\e[47m"
-    #define BG_BRTBLACK   "\e[100m"
-    #define BG_BRTRED     "\e[101m"
-    #define BG_BRTGREEN   "\e[102m"
-    #define BG_BRTYELLOW  "\e[103m"
-    #define BG_BRTBLUE    "\e[104m"
-    #define BG_BRTMAGENTA "\e[105m"
-    #define BG_BRTCYAN    "\e[106m"
-    #define BG_BRTWHITE   "\e[107m"
-    #define BG_GREY1      "\e[48;5;232m"
-    #define BG_GREY2      "\e[48;5;233m"
-    #define BG_GREY3      "\e[48;5;234m"
-    #define BG_GREY4      "\e[48;5;235m"
-    #define BG_GREY5      "\e[48;5;236m"
-    #define BG_GREY6      "\e[48;5;237m"
-    #define BG_GREY7      "\e[48;5;238m"
-    #define BG_GREY8      "\e[48;5;239m"
-    #define BG_GREY9      "\e[48;5;240m"
-    #define BG_GREY10     "\e[48;5;241m"
-    #define BG_GREY11     "\e[48;5;242m"
-    #define BG_GREY12     "\e[48;5;243m"
-    #define BG_GREY13     "\e[48;5;244m"
-    #define BG_GREY14     "\e[48;5;245m"
-    #define BG_GREY15     "\e[48;5;246m"
-    #define BG_GREY16     "\e[48;5;247m"
-    #define BG_GREY17     "\e[48;5;248m"
-    #define BG_GREY18     "\e[48;5;249m"
-    #define BG_GREY19     "\e[48;5;250m"
-    #define BG_GREY20     "\e[48;5;251m"
-    #define BG_GREY21     "\e[48;5;252m"
-    #define BG_GREY22     "\e[48;5;253m"
-    #define BG_GREY23     "\e[48;5;254m"
-    #define BG_GREY24     "\e[48;5;255m"
+    #define BG_BLACK         "\e[40m"
+    #define BG_RED           "\e[41m"
+    #define BG_GREEN         "\e[42m"
+    #define BG_YELLOW        "\e[43m"
+    #define BG_BLUE          "\e[44m"
+    #define BG_MAGENTA       "\e[45m"
+    #define BG_CYAN          "\e[46m"
+    #define BG_WHITE         "\e[47m"
+    #define BG_BRTBLACK      "\e[100m"
+    #define BG_BRTRED        "\e[101m"
+    #define BG_BRTGREEN      "\e[102m"
+    #define BG_BRTYELLOW     "\e[103m"
+    #define BG_BRTBLUE       "\e[104m"
+    #define BG_BRTMAGENTA    "\e[105m"
+    #define BG_BRTCYAN       "\e[106m"
+    #define BG_BRTWHITE      "\e[107m"
+    #define BG_GREY1         "\e[48;5;232m"
+    #define BG_GREY2         "\e[48;5;233m"
+    #define BG_GREY3         "\e[48;5;234m"
+    #define BG_GREY4         "\e[48;5;235m"
+    #define BG_GREY5         "\e[48;5;236m"
+    #define BG_GREY6         "\e[48;5;237m"
+    #define BG_GREY7         "\e[48;5;238m"
+    #define BG_GREY8         "\e[48;5;239m"
+    #define BG_GREY9         "\e[48;5;240m"
+    #define BG_GREY10        "\e[48;5;241m"
+    #define BG_GREY11        "\e[48;5;242m"
+    #define BG_GREY12        "\e[48;5;243m"
+    #define BG_GREY13        "\e[48;5;244m"
+    #define BG_GREY14        "\e[48;5;245m"
+    #define BG_GREY15        "\e[48;5;246m"
+    #define BG_GREY16        "\e[48;5;247m"
+    #define BG_GREY17        "\e[48;5;248m"
+    #define BG_GREY18        "\e[48;5;249m"
+    #define BG_GREY19        "\e[48;5;250m"
+    #define BG_GREY20        "\e[48;5;251m"
+    #define BG_GREY21        "\e[48;5;252m"
+    #define BG_GREY22        "\e[48;5;253m"
+    #define BG_GREY23        "\e[48;5;254m"
+    #define BG_GREY24        "\e[48;5;255m"
 
 #### Function-like Macros For Font and Background Colors
 
-    #define CLR(v)        "\e[38;5;"#v"m"
-    #define BG_CLR(v)     "\e[48;5;"#v"m"
-    #define RGB(r,g,b)    "\e[38;2;"#r";"#g";"#b"m"
-    #define BG_RGB(r,g,b) "\e[48;2;"#r";"#g";"#b"m"
+    #define FG_CLR(v)        "\e[38;5;"#v"m"
+    #define BG_CLR(v)        "\e[48;5;"#v"m"
+    #define FG_RGB(r,g,b)    "\e[38;2;"#r";"#g";"#b"m"
+    #define BG_RGB(r,g,b)    "\e[48;2;"#r";"#g";"#b"m"
 
 ##### Description
 
-`CLR()` and `BG_CLR()` have to be called with a value between 0 and 255.
+`FG_CLR()` and `BG_CLR()` have to be called with a value between 0 and 255.
 The meanings for these values are defined as follows, ...
 
 - 0-7: standard colors (as in 30–37m)
@@ -233,7 +248,7 @@ The meanings for these values are defined as follows, ...
 - 16-231: 6 × 6 × 6 cube (216 colors): 16 + 36 × r + 6 × g + b (r, g, b from 0 to 5)
 - 232-255: grayscale from black to white in 24 steps
 
-`RGB()` and `BG_RGB()` have to be called with 3 values, all between 0 and 255, representing the Red, Green and Blue values of each color.
+`FG_RGB()` and `BG_RGB()` have to be called with 3 values, all between 0 and 255, representing the Red, Green and Blue values of each color.
 To learn more about escape sequences ...
 
 - [ANSI_escape_code](https://en.wikipedia.org/wiki/ANSI_escape_code)
@@ -241,11 +256,11 @@ To learn more about escape sequences ...
 
 ##### Examples
 
-    printf(CLR(13)"foobar"OFF"\n");
-    printf("%sfoobar%s\n", BG_RGB(80,120,200), OFF);
-    printf("%sfoobar%s\n", RED UNDERLINE BG_BRTWHITE, OFF);
+    printf(FG_CLR(13)"foobar"TXT_OFF"\n");
+    printf("%sfoobar%s\n", BG_RGB(80,120,200), TXT_OFF);
+    printf("%sfoobar%s\n", FG_RED TXT_UNDERLINE BG_BRTWHITE, TXT_OFF);
     string A = str("foobar");
-    printf("%s%s%s\n", BG_CLR(58) BOLD, A, OFF);
+    printf("%s%s%s\n", BG_CLR(58) TXT_BOLD, A, TXT_OFF);
     free(A);
 
 

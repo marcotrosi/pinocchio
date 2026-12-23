@@ -47,7 +47,7 @@ demo: dir
 	gcc -Wall src/pinocchio.c tst/demo.c -Isrc -o ./bld/demo && ./bld/demo ${FUNC}
 
 tst: dir
-	gcc -Wall ${SAN} -DNOCOLOR=${NOCOLOR} src/pinocchio.c tst/test.c tst/test_helper.c -Isrc -Itst -o ./bld/test && ./bld/test ${DEVNULL}
+	gcc -Wall ${SAN} -DNOCOLOR=${NOCOLOR} src/pinocchio.c tst/test.c tst/test_prefix.c tst/test_helper.c -Isrc -Itst -o ./bld/test && ./bld/test ${DEVNULL}
 
 cln:
 	rm -rf bld

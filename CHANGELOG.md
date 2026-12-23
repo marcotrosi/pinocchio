@@ -14,5 +14,6 @@ The first public version.
 - Print strings and integers
 - Macros for text attributes and colors in the terminal
 - Optional parameters, and any number of strings (up to 120) for functions like `join` and `print`
+- Short names like `join`, that can be turned off if they conflict with other names, then `p_join` is used
 - Static library and header with `make install`, manpage with `make install_man`
 - Automated tests with `make tst`

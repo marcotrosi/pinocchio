@@ -2,7 +2,6 @@
 
 ## Open Questions
 * 216 color names on/off??
-* should the font colors be called foreground colors and maybe get FG as prefix?
 * new names for cursor and erase escape sequences
 * configurable 1 based indexing for the functions? or general 0 or 1 based?
 * malloc_size in append/prepend printf("%zu\n", malloc_size(A));
@@ -36,11 +35,12 @@
 ## Improvements
 * f2s - optional parameter for the number of decimal places
 * scount - optional start/end range like ccount
-* strfmt - remove the limit of 1023 characters (BUFFERSIZE)
-* BUFFERSIZE should be settable from the command line
+* strfmt - remove the limit of 1023 characters (P_BUFFERSIZE)
+* P_BUFFERSIZE should be settable from the command line
 * cursor movement, clearing and scrolling macros are commented out in the header
+* leaving out optional parameters doesn't compile with strict standards like `-std=c11`, only with the compiler default or `-std=gnu11`
 * malloc/malloc.h makes the lib macOS only, and nothing uses it at the moment
-* NOBOLD is `\e[21m`, which many terminals show as double underline, `\e[22m` turns off bold and dim
+* TXT_NOBOLD is `\e[21m`, which many terminals show as double underline, `\e[22m` turns off bold and dim
 
 ## Ideas
 functions of other languages and libs, as inspiration.

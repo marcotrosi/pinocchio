@@ -31,7 +31,7 @@ int main(void)
    print(upper(D));                      // KNOCK - THERE? - PINOCCHIO
 
    string E = center(" bye ", 21, '*');  // the fill character is optional
-   printf(GREEN BOLD "%s" OFF "\n", E);  // ******** bye ********
+   printf(FG_GREEN TXT_BOLD "%s" TXT_OFF "\n", E); // ******** bye ********
 
    freestr(A, B, C, D, E);
    return 0;
