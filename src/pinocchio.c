@@ -143,7 +143,7 @@ string u2s(unsigned long long int x) // <<<
    return Buffer;
 } // >>>
 
-string f2s(long double x, size_t fp) // <<<
+string f2s(long double x) // <<<
 {
    string Buffer = (string)malloc(BUFFERSIZE*sizeof(char));
 
@@ -152,14 +152,7 @@ string f2s(long double x, size_t fp) // <<<
       return NULL;
    }
 
-   if(fp != NO_LIMIT)
-   {
-      snprintf(Buffer, BUFFERSIZE, "%LF", x);
-   }
-   else
-   {
-      snprintf(Buffer, BUFFERSIZE, "%LF", x);
-   }
+   snprintf(Buffer, BUFFERSIZE, "%LF", x);
 
    return Buffer;
 } // >>>
@@ -298,15 +291,18 @@ string int_join(int n, ...) // <<<
 		}
 	}
 
+   va_end(args);
+
    StrLen++; // for null terminator
 
    string Address = (string)malloc(StrLen*sizeof(char));
 
    if(Address == NULL)
    {
-      va_end(args);
       return NULL;
    }
+
+   Address[0] = '\0';
 
    va_start(args, n);
 
@@ -335,7 +331,14 @@ string int_glue(char *g, int n, ...) // <<<
    va_start(args, n);
 
    size_t StrLen = 0u;
-   size_t GlueLen = strlen(g);
+   size_t GlueLen = 0u;
+
+   if(g == NULL)
+   {
+      g = "";
+   }
+
+   GlueLen = strlen(g);
 
 	for(int i=0; i < n; i++)
 	{
@@ -347,8 +350,14 @@ string int_glue(char *g, int n, ...) // <<<
 		}
 	}
 
+   va_end(args);
+
    StrLen++; // for null terminator
-   StrLen = StrLen + ((n-1)*GlueLen);
+
+   if(n > 1)
+   {
+      StrLen = StrLen + ((n-1)*GlueLen);
+   }
 
    string Address = (string)malloc(StrLen*sizeof(char));
 
@@ -357,9 +366,12 @@ string int_glue(char *g, int n, ...) // <<<
       return NULL;
    }
 
+   Address[0] = '\0';
+
    va_start(args, n);
 
    unsigned int WriteIndex = 0u;
+   bool NeedGlue = false; // glue goes only between strings
 
 	for(int i=0; i < n; i++)
 	{
@@ -367,11 +379,14 @@ string int_glue(char *g, int n, ...) // <<<
 
 		if(Arg != NULL)
 		{
+         if(NeedGlue)
+         {
+            strcpy(&(Address[WriteIndex]), g);
+            WriteIndex = WriteIndex + GlueLen;
+         }
          strcpy(&(Address[WriteIndex]), Arg);
-         StrLen = strlen(Arg);
-         WriteIndex = WriteIndex + StrLen; 
-         strcpy(&(Address[WriteIndex]), g);
-         WriteIndex = WriteIndex + GlueLen; 
+         WriteIndex = WriteIndex + strlen(Arg);
+         NeedGlue = true;
 		}
 	}
 
@@ -405,7 +420,7 @@ string int_rep(string s, unsigned int n, string g) // <<<
 
    if(n == 0u)
    {
-      StrLen = 0u;
+      StrLen = 1u; // empty string, only null terminator
    }
    else
    {
@@ -421,6 +436,7 @@ string int_rep(string s, unsigned int n, string g) // <<<
 
    if(n == 0u)
    {
+      Address[0] = '\0';
       return Address;
    }
 
@@ -444,7 +460,7 @@ string int_append(string *s, int n, ...) // <<<
 {
    va_list args;
 
-   if(s == NULL)
+   if((s == NULL) || (*s == NULL))
    {
       return NULL;
    }
@@ -468,13 +484,14 @@ string int_append(string *s, int n, ...) // <<<
 		}
 	}
 
+   va_end(args);
+
    StrLen++; // for null terminator
 
    string Address = (string)realloc(*s, StrLen*sizeof(char));
 
    if(Address == NULL)
    {
-      va_end(args);
       return *s; // because realloc keeps ptr as it was on fail
    }
    *s = Address; // write potential new address back
@@ -503,7 +520,7 @@ string int_prepend(string *s, int n, ...) // <<<
 {
    va_list args;
 
-   if(s == NULL)
+   if((s == NULL) || (*s == NULL))
    {
       return NULL;
    }
@@ -527,13 +544,14 @@ string int_prepend(string *s, int n, ...) // <<<
 		}
 	}
 
+   va_end(args);
+
    StrLen++; // for null terminator
 
    string Address = (string)realloc(*s, StrLen*sizeof(char));
 
    if(Address == NULL)
    {
-      va_end(args);
       return *s; // because realloc keeps ptr as it was on fail
    }
    *s = Address; // write potential new address back
@@ -606,7 +624,7 @@ string int_sub(string s, int i, int j) // <<<
       L = 1;
    }
 
-   if( R > StrLen )
+   if( R > (int)StrLen )
    {
       R = StrLen;
    }
@@ -664,6 +682,7 @@ string int_center(string s, unsigned int width, char c) // <<<
    if( width <= StrLen )
    {
        strncpy(Address, s, width);
+       Address[width] = '\0';
        return Address;
    }
 
@@ -706,6 +725,7 @@ string int_left(string s, unsigned int width, char c) // <<<
    if( width <= StrLen )
    {
        strncpy(Address, s, width);
+       Address[width] = '\0';
        return Address;
    }
 
@@ -740,6 +760,7 @@ string int_right(string s, unsigned int width, char c) // <<<
    if( width <= StrLen )
    {
        strncpy(Address, &(s[StrLen-width]), width);
+       Address[width] = '\0';
        return Address;
    }
 
@@ -870,7 +891,7 @@ size_t int_cindex(string s, char c, int n, size_t start) // <<<
    }
    else
    {
-      for(size_t i=start; i >= 0; i--)
+      for(size_t i=start+1; i-- > 0; ) // size_t is never negative, so check before decrement
       {
          if(s[i] == c)
          {
@@ -952,10 +973,14 @@ size_t int_scount(string s, string ss/*, size_t start, size_t end*/) // <<<
    string Next  = NULL;
    string Start = NULL;
 
-   size_t StrLen  = strlen(s);
+   if((s==NULL) || (ss==NULL))
+   {
+      return Cnt;
+   }
+
    size_t SStrLen = strlen(ss);
 
-   if((s==NULL) | (ss==NULL) | (StrLen==0) | (SStrLen==0))
+   if(SStrLen==0)
    {
       return Cnt;
    }

@@ -1,5 +1,18 @@
 .SILENT:
-.PHONY: dir bin cln tst demo edit doc dbg
+.PHONY: all dir lib install install_man uninstall cln tst demo man doc
+
+# where "make install" copies the library, e.g. make install PREFIX=/path/to/folder
+# a PREFIX set in the environment is used as well
+PREFIX?=/usr/local
+
+# where "make install_man" copies the manpage, some systems use ${PREFIX}/share/man
+MANDIR?=${PREFIX}/man
+
+LIB=bld/libpinocchio.a
+HDR=src/pinocchio.h
+
+# memory and undefined behaviour checks for the tests, turn off with: make tst SAN=
+SAN=-g -fsanitize=address,undefined -fno-sanitize-recover=undefined
 
 NOCOLOR?=false
 
@@ -10,31 +23,40 @@ endif
 all: cln tst
 
 dir:
-	mkdir -p bld doc
+	mkdir -p bld/doc
+
+lib: dir
+	gcc -O2 -Wall -c src/pinocchio.c -Isrc -o bld/pinocchio.o
+	ar rcs ${LIB} bld/pinocchio.o
+
+install: lib
+	mkdir -p "${PREFIX}/lib" "${PREFIX}/include"
+	cp ${LIB} "${PREFIX}/lib/"
+	cp ${HDR} "${PREFIX}/include/"
+	echo "installed to ${PREFIX}"
+
+install_man: man
+	mkdir -p "${MANDIR}/man3"
+	cp bld/doc/pinocchio.3 "${MANDIR}/man3/"
+	echo "manpage installed to ${MANDIR}/man3"
+
+uninstall:
+	rm -f "${PREFIX}/lib/libpinocchio.a" "${PREFIX}/include/pinocchio.h" "${MANDIR}/man3/pinocchio.3"
 
 demo: dir
 	gcc -Wall src/pinocchio.c tst/demo.c -Isrc -o ./bld/demo && ./bld/demo ${FUNC}
 
 tst: dir
-	gcc -Wall -DNOCOLOR=${NOCOLOR} src/pinocchio.c tst/test.c tst/equal.c tst/test_pinocchio.c -Isrc -Itst -o ./bld/test && ./bld/test ${DEVNULL}
-
-tstloop:
-	gcc -Wall -DNOCOLOR=${NOCOLOR} src/pinocchio.c tst/test.c tst/equal.c tst/test_pinocchio.c -Isrc -Itst -o ./bld/test
-	while true; do clear; ./bld/test; sleep 5; done
-
-dbg:
-	gcc -g -Wall src/pinocchio.c tst/test.c tst/equal.c tst/test_pinocchio.c -Isrc -Itst -o ./bld/test && lldb ./bld/test
+	gcc -Wall ${SAN} -DNOCOLOR=${NOCOLOR} src/pinocchio.c tst/test.c tst/test_helper.c -Isrc -Itst -o ./bld/test && ./bld/test ${DEVNULL}
 
 cln:
-	rm -rf bld doc
+	rm -rf bld
 
-doc: dir
-	echo "generating manpage"   ; pandoc README.md -s -f gfm -t man   -o doc/pinocchio.3
-	echo "generating PDF"       ; pandoc README.md -s -f gfm -t pdf   -o doc/pinocchio.pdf
-	echo "generating HTML"      ; pandoc README.md -s -f gfm -t html  -o doc/pinocchio.html --metadata title="Pinocchio"
-	echo "generating Vim help"  ; pandoc README.md -f gfm -t etc/vimhelp.lua -o doc/pinocchio.txt
+man: dir
+	echo "generating manpage"   ; pandoc doc/libuser.md -s -f gfm -t man   -o bld/doc/pinocchio.3    --metadata title="pinocchio" --metadata section=3
 
-edit:
-	# ${EDITOR} src/* tst/* &
-	/Applications/MacVim.app/Contents/bin/mvim src/* tst/* &
+doc: man
+	echo "generating PDF"       ; pandoc doc/libuser.md -s -f gfm -t pdf   -o bld/doc/pinocchio.pdf  -V geometry:margin=2cm
+	echo "generating HTML"      ; pandoc doc/libuser.md -s -f gfm -t html  -o bld/doc/pinocchio.html --metadata title="Pinocchio"
+	echo "generating Vim help"  ; pandoc doc/libuser.md -f gfm -t etc/vimhelp.lua -o bld/doc/pinocchio.txt
 

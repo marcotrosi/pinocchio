@@ -223,7 +223,7 @@ int main(int argc, char **argv)
       print("freestr(L,M);");
       print(":::::::. prints .::::::");
       string L = str("foobar");
-      string M = join("this", " ", "is ", L);
+      string M = glue(" ", "this", "is", L);
       print(M);
       freestr(L,M);
    }
@@ -282,7 +282,7 @@ int main(int argc, char **argv)
    {
       print("\n::. demo rev() .::");
       print("string F = str(\"foobar\");");
-      print("upper(F);");
+      print("rev(F);");
       print("print(F);");
       print("free(F);");
       print(":::::::. prints .::::::");
@@ -519,7 +519,7 @@ int main(int argc, char **argv)
       printf("print(AK);\n");
       printf("free(AK);\n");
       print(":::::::. prints .::::::");
-      string AK = i2s(123);
+      string AK = u2s(123);
       print(AK);
       free(AK);
    }

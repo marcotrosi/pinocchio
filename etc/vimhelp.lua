@@ -13,28 +13,6 @@
 -- produce informative error messages if your code contains
 -- syntax errors.
 
-local pipe = pandoc.pipe
-local stringify = (require "pandoc.utils").stringify
-
--- The global variable PANDOC_DOCUMENT contains the full AST of
--- the document which is going to be written. It can be used to
--- configure the writer.
-local meta = PANDOC_DOCUMENT.meta
-
--- Chose the image format based on the value of the
--- `image_format` meta value.
-local image_format = meta.image_format
-  and stringify(meta.image_format)
-  or "png"
-local image_mime_type = ({
-    jpeg = "image/jpeg",
-    jpg = "image/jpeg",
-    gif = "image/gif",
-    png = "image/png",
-    svg = "image/svg+xml",
-  })[image_format]
-  or error("unsupported image format `" .. img_format .. "`")
-
 -- t = table
 -- f = filename [optional]
 function printTable(t, f)
@@ -172,7 +150,7 @@ function Header(lev, s, attr)
    if(lev <= 2) then
       H = string.rep(Levels[lev] or "", 100) .. "\n" .. string.rep(" ", 90 - string.len(attr.id))
       .. "*pinocchio-" .. attr.id .. "*" .. "\n" .. s .. "~" --.. "\n"
-   elseif(lev==3) then
+   elseif(lev <= 4) then
       H = string.rep(" ", 90 - string.len(attr.id)) .. "*pinocchio-" .. attr.id .. "*" .. "\n" .. s .. "~" --.. "\n"
    else
       H = s .. "~" --.. "\n"
@@ -231,6 +209,42 @@ end
 
 function HorizontalRule()
   return string.rep("─", 100)
+end
+
+-- aligned text columns, help tags of links are moved to the end of the line
+function Table(caption, aligns, widths, headers, rows)
+
+   local Lines  = {headers}
+   local Widths = {}
+   local Buffer = {}
+
+   for _,row in ipairs(rows) do
+      table.insert(Lines, row)
+   end
+
+   for l,line in ipairs(Lines) do
+      local Cells = {}
+      local Tags  = ""
+      for c,cell in ipairs(line) do
+         Cells[c] = string.gsub(cell, " (|pinocchio%-[^|]*|)", function(tag) Tags = Tags .. tag; return "" end)
+         Widths[c] = math.max(Widths[c] or 0, utf8.len(Cells[c]))
+      end
+      Lines[l] = {cells=Cells, tags=Tags}
+   end
+
+   for l,line in ipairs(Lines) do
+      local Columns = {}
+      for c,cell in ipairs(line.cells) do
+         Columns[c] = cell .. string.rep(" ", Widths[c] - utf8.len(cell))
+      end
+      table.insert(Columns, line.tags)
+      Buffer[l] = string.gsub("  " .. table.concat(Columns, "  "), "%s+$", "")
+      if l == 1 then
+         Buffer[l] = Buffer[l] .. " ~" -- Vim highlights lines ending with ~ as header
+      end
+   end
+
+   return table.concat(Buffer, "\n")
 end
 
 
@@ -450,14 +464,18 @@ end
 >>>
 --]===]
 
--- The following code will produce runtime warnings when you haven't defined
--- all of the functions you need for the custom writer, so it's useful
--- to include when you're working on a writer.
-local meta = {}
-meta.__index =
-  function(_, key)
-    io.stderr:write(string.format("WARNING: Undefined function '%s'\n",key))
-    return function() return "" end
-  end
-setmetatable(_G, meta)
+-- Entry point for pandoc 3, which calls the functions above for each element.
+function Writer(doc, opts)
 
+   -- Print a warning when a function needed for the custom writer is not defined.
+   -- This has to be set here and not globally, because pandoc looks for optional
+   -- global names when it loads this file.
+   setmetatable(_G, {__index =
+      function(_, key)
+         io.stderr:write(string.format("WARNING: Undefined function '%s'\n",key))
+         return function() return "" end
+      end
+   })
+
+   return pandoc.write_classic(doc, opts)
+end
