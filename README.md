@@ -1,3 +1,5 @@
+![header](./etc/pinocchio_header.jpg)
+
 # Pinocchio
 
 > **Version 0.1.0: pinocchio is young, everything can break.** Names and functions can change with any release before 1.0.0. Pin the version you use, and see [CHANGELOG.md](CHANGELOG.md) for what changed.
